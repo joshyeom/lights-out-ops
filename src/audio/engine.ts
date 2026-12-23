@@ -137,21 +137,19 @@ export class AudioEngine {
     // 급한 교신과 튜토리얼 안내는 밀린 교신을 지우고 바로 내보낸다.
     if (URGENT.has(id) || id.startsWith('tut_')) { this.hqQueue.length = 0; if (this.hqBusy) this.stopHq(); }
     if (this.hqQueue.length > 2) return;
-    this.hqQueue.push(id); this.nextHq(true);
+    this.hqQueue.push(id); this.nextHq();
   }
   /** 지금 뜬 교신을 넘기고 밀린 교신을 바로 보여 준다. */
-  skipHq(): void { if (this.hqBusy) { this.stopHq(); this.nextHq(false); } }
+  skipHq(): void { if (this.hqBusy) { this.stopHq(); this.nextHq(); } }
   private stopHq(): void { this.hqToken++; this.hqBusy = false; this.subs = this.subs.filter(s => s.who !== 'hq'); }
   clearVoice(): void { this.hqQueue.length = 0; this.stopHq(); this.subs.length = 0; }
-  /** open이면 무전 시작음을 작게 낸다. 이어지는 교신에서는 내지 않는다. */
-  private nextHq(open: boolean): void {
+  private nextHq(): void {
     if (this.hqBusy) return;
     const id = this.hqQueue.shift(); if (!id) return;
     this.hqBusy = true;
     const tk = ++this.hqToken, text = HQ[id] ?? '', sec = readTime(text);
-    if (open) this.ui('radio_open', 0.25);
-    this.subtitle('hq', text, sec);
-    window.setTimeout(() => { if (tk !== this.hqToken) return; this.hqBusy = false; this.nextHq(false); }, sec * 1000);
+    this.ui('radio_open', 0.5); this.subtitle('hq', text, sec);
+    window.setTimeout(() => { if (tk !== this.hqToken) return; this.hqBusy = false; this.nextHq(); }, sec * 1000);
   }
   /** 교신 하나를 읽는 시간(초) */
   hqLength(id: string): number { return readTime(HQ[id] ?? ''); }

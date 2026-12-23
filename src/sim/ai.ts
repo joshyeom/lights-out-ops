@@ -189,7 +189,7 @@ function bodyRange(w: World, x: number, y: number): number {
 function radioCall(w: World, e: Enemy): void {
   const s = w.s;
   s.radioCd = 28;
-  w.speak(e, 'radio_backup', true);
+  w.speak(e, 'radio_backup', true); w.sfx('radio_open', e.x, e.y, 0.6);
   const list = s.enemies.filter(o => o !== e && !o.dead && o.mode !== 'combat' && !(o.sentry && dist(o.x, o.y, e.x, e.y) > 12)).map(o => ({ o, d: pathLength(findPath(o.x, o.y, e.tx, e.ty)) || 999 })).sort((a, b) => a.d - b.d);
   let n = 0;
   for (const { o, d } of list) {
