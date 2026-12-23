@@ -1,0 +1,13 @@
+node_modules
+dist
+android/build
+audio-src
+shots
+.impeccable
+.vercel
+.mcp.json
+.DS_Store
+.env*
+*.apk
+*.keystore
+*.pass
